@@ -77,19 +77,19 @@ _flutter.buildConfig = {"engineRevision":"371f77202a73e8dff57a8b3bff75bca55c090a
   };
   window.addEventListener('flutter-first-frame', firstFrameHandler, { once: true });
 
-  setMessage('جاري تحميل نقطة الدخول...');
+  setMessage('Loading the entry point…');
 
   _flutter.loader.load({
     onEntrypointLoaded: async function (engineInitializer) {
       try {
-        setMessage('جاري تهيئة المحرك...');
+        setMessage('Initializing the engine…');
         var appRunner = await engineInitializer.initializeEngine();
 
-        setMessage('جاري تشغيل التطبيق...');
+        setMessage('Starting the app…');
         await appRunner.runApp();
       } catch (error) {
         console.error('Flutter web bootstrap failed:', error);
-        showError('تعذر تشغيل التطبيق. تحقق من الاتصال ثم أعد المحاولة.');
+        showError("Couldn't start the app. Check your connection and try again.");
       }
     }
   });

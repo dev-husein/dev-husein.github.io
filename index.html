@@ -27,13 +27,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="مدير الصيدلية">
+  <meta name="apple-mobile-web-app-title" content="Pharmacy Manager">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>مدير الصيدلية</title>
+  <title>Pharmacy Manager</title>
   <link rel="manifest" href="manifest.json">
 
   <link rel="preload" href="flutter_bootstrap.js" as="script">
@@ -43,11 +43,9 @@
     :root {
       --primary-color: #2196F3;
       --background-color: #F8FAFC;
-      --surface-color: #FFFFFF;
       --text-color: #0F172A;
       --text-secondary: #475569;
       --error-color: #DC2626;
-      --shadow-color: rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -61,7 +59,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--background-color);
       color: var(--text-color);
       overflow: hidden;
@@ -84,50 +82,56 @@
       display: none;
     }
 
-    .loading-card {
-      width: min(100%, 400px);
+    .loading-stack {
+      width: min(100%, 320px);
       margin: 1rem;
-      padding: 2rem 1.5rem;
+      padding: 0;
       text-align: center;
-      background: var(--surface-color);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px var(--shadow-color);
+      background: transparent;
+      border: 0;
+      box-shadow: none;
     }
 
-    .logo {
-      width: 72px;
-      height: 72px;
+    .brand-icon {
+      width: 80px;
+      height: 80px;
       margin: 0 auto 1.25rem;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--primary-color), #1565C0);
-      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.25);
-      font-size: 2rem;
+      border-radius: 16px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-icon.is-pulsing {
+      animation: brand-pulse 1.6s ease-in-out infinite;
     }
 
     .app-title {
       font-size: 1.5rem;
       font-weight: 700;
-      margin-bottom: 0.35rem;
+      margin-bottom: 1rem;
       color: var(--text-color);
     }
 
-    .app-subtitle {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.75rem;
+    .loading-progress {
+      width: 100%;
+      height: 3px;
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #E2E8F0;
     }
 
-    .loading-spinner {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 1rem;
-      border: 3px solid #E2E8F0;
-      border-top-color: var(--primary-color);
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
+    .loading-progress.is-hidden {
+      display: none;
+    }
+
+    .loading-progress-bar {
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--primary-color);
+      animation: loading-progress-slide 1.35s ease-in-out infinite;
+      transform-origin: left center;
     }
 
     .loading-text {
@@ -139,7 +143,7 @@
       display: none;
       margin-top: 1.25rem;
       padding: 1rem;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid rgba(220, 38, 38, 0.25);
       background: rgba(220, 38, 38, 0.06);
       color: var(--error-color);
@@ -160,7 +164,7 @@
       background: var(--primary-color);
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 0.55rem 1.1rem;
       font-size: 0.9rem;
       cursor: pointer;
@@ -173,10 +177,6 @@
       background: #1976D2;
       outline: 2px solid #90CAF9;
       outline-offset: 2px;
-    }
-
-    .loading-spinner.is-hidden {
-      display: none;
     }
 
     /* Keep mobile_scanner HtmlElementView / camera video visible under Flutter canvas. */
@@ -194,32 +194,60 @@
       background: #000;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    @keyframes brand-pulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes loading-progress-slide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       #loading-screen,
-      .loading-spinner {
+      .brand-icon.is-pulsing,
+      .loading-progress-bar {
         animation: none !important;
         transition: none !important;
+      }
+
+      .loading-progress-bar {
+        width: 100%;
+        transform: none;
+        opacity: 0.55;
       }
     }
   </style>
 </head>
 <body>
   <div id="loading-screen" role="status" aria-live="polite" aria-busy="true">
-    <div class="loading-card">
-      <div class="logo" aria-hidden="true">💊</div>
-      <h1 class="app-title">مدير الصيدلية</h1>
-      <p class="app-subtitle">نظام احترافي لإدارة الأدوية والمبيعات</p>
-
-      <div id="loading-spinner" class="loading-spinner" aria-hidden="true"></div>
-      <p id="loading-text" class="loading-text">جاري تحميل التطبيق...</p>
+    <div class="loading-stack" dir="ltr">
+      <img
+        id="brand-icon"
+        class="brand-icon is-pulsing"
+        src="icons/Icon-192.png"
+        width="80"
+        height="80"
+        alt=""
+        aria-hidden="true"
+      />
+      <h1 class="app-title">Pharmacy Manager</h1>
+      <div
+        id="loading-progress"
+        class="loading-progress"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="Loading"
+      >
+        <div class="loading-progress-bar" aria-hidden="true"></div>
+      </div>
+      <p id="loading-text" class="loading-text">Loading the app…</p>
 
       <div id="error-container" class="error-container" role="alert" aria-live="assertive">
-        <p id="error-text">تعذر تحميل التطبيق. تحقق من الاتصال ثم أعد المحاولة.</p>
-        <button type="button" class="retry-button" id="retry-button">إعادة المحاولة</button>
+        <p id="error-text">Couldn't load the app. Check your connection and try again.</p>
+        <button type="button" class="retry-button" id="retry-button">Try again</button>
       </div>
     </div>
   </div>
@@ -228,7 +256,8 @@
     (function () {
       var loadingScreen = document.getElementById('loading-screen');
       var loadingText = document.getElementById('loading-text');
-      var loadingSpinner = document.getElementById('loading-spinner');
+      var brandIcon = document.getElementById('brand-icon');
+      var loadingProgress = document.getElementById('loading-progress');
       var errorContainer = document.getElementById('error-container');
       var errorText = document.getElementById('error-text');
       var retryButton = document.getElementById('retry-button');
@@ -245,8 +274,11 @@
         if (isComplete) {
           return;
         }
-        if (loadingSpinner) {
-          loadingSpinner.classList.add('is-hidden');
+        if (brandIcon) {
+          brandIcon.classList.remove('is-pulsing');
+        }
+        if (loadingProgress) {
+          loadingProgress.classList.add('is-hidden');
         }
         if (errorText && message) {
           errorText.textContent = message;
@@ -296,7 +328,7 @@
         if (event && event.target && event.target.tagName === 'SCRIPT') {
           var src = event.target.getAttribute('src') || '';
           if (src.indexOf('flutter_bootstrap.js') !== -1) {
-            showError('تعذر تحميل ملف التشغيل. تحقق من الاتصال ثم أعد المحاولة.');
+            showError("Couldn't load the startup file. Check your connection and try again.");
           }
         }
       }, true);
